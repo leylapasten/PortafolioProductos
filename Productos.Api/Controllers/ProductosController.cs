@@ -36,7 +36,7 @@ public class ProductosController : ControllerBase
     {
         try
         {
-            var producto = new Producto(_repositorio.ObtenerSiguienteId(), request.Nombre, request.Precio, request.Stock);
+            var producto = new Producto(request.Nombre, request.Precio, request.Stock);
             await _repositorio.AgregarAsync(producto);
             return CreatedAtAction(nameof(ObtenerPorId), new { id = producto.Id }, producto);
         }

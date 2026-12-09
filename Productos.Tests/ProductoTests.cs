@@ -8,13 +8,12 @@ public class ProductoTests
     public void Crear_ConDatosValidos_AsignaValores()
     {
         // Arrange
-        int id = 1;
         string nombre = "Teclado";
         decimal precio = 15000.00m;
         int stock = 10;
 
         // Act
-        var producto = new Producto(id, nombre, precio, stock);
+        var producto = new Producto(nombre, precio, stock);
 
         // Assert
         Assert.Equal(nombre, producto.Nombre);
@@ -25,18 +24,18 @@ public class ProductoTests
     [Fact]
     public void Crear_ConPrecioNegativo_LanzaExcepcion()
     {
-        Assert.Throws<ArgumentOutOfRangeException>(() => new Producto(1, "Teclado", -1m, 10));
+        Assert.Throws<ArgumentOutOfRangeException>(() => new Producto("Teclado", -1m, 10));
     }
     [Fact]
     public void Crear_ConStockNegativo_LanzaExcepcion()
     {
-        Assert.Throws<ArgumentOutOfRangeException>(() => new Producto(1, "Teclado", 100m, -5));
+        Assert.Throws<ArgumentOutOfRangeException>(() => new Producto("Teclado", 100m, -5));
     }
 
     [Fact]
     public void Crear_ConNombreVacio_LanzaExcepcion()
     {
-        Assert.Throws<ArgumentException>(() => new Producto(1, "", 100m, 10));
+        Assert.Throws<ArgumentException>(() => new Producto("", 100m, 10));
     }
 
 }

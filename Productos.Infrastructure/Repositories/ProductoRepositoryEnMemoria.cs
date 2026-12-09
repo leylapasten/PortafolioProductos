@@ -18,6 +18,4 @@ public class ProductoRepositoryEnMemoria : IProductoRepository
         _productos.Add(producto);
         return Task.CompletedTask;
     }
-
-    public int ObtenerSiguienteId() => _productos.Count + 1;
 }

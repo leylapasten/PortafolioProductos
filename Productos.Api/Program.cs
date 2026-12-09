@@ -1,11 +1,16 @@
 using Productos.Domain.Interfaces;
 using Productos.Infrastructure.Repositories;
-
+using Microsoft.EntityFrameworkCore;
+using Productos.Infrastructure.Data;
 
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
-builder.Services.AddSingleton<IProductoRepository, ProductoRepositoryEnMemoria>();
+//builder.Services.AddSingleton<IProductoRepository, ProductoRepositoryEnMemoria>();
+builder.Services.AddDbContext<AppDbContext>(opciones =>
+    opciones.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
+
+builder.Services.AddScoped<IProductoRepository, ProductoRepository>();
 
 builder.Services.AddControllers();
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi

@@ -7,5 +7,4 @@ public interface IProductoRepository
     Task<IEnumerable<Producto>> ObtenerTodosAsync();
     Task<Producto?> ObtenerPorIdAsync(int id);
     Task AgregarAsync(Producto producto);
-    int ObtenerSiguienteId();
 }
