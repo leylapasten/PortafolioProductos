@@ -1,6 +1,6 @@
 using Microsoft.AspNetCore.Mvc;
-using Productos.Domain.Entities;
-using Productos.Domain.Interfaces;
+using Productos.Application.DTOs;
+using Productos.Application.Interfaces;
 
 namespace Productos.Api.Controllers;
 
@@ -8,37 +8,43 @@ namespace Productos.Api.Controllers;
 [Route("api/[controller]")]
 public class ProductosController : ControllerBase
 {
-    private readonly IProductoRepository _repositorio;
+    private readonly IProductoService _servicio;
 
-    public ProductosController(IProductoRepository repositorio)
+    public ProductosController(IProductoService servicio)
     {
-        _repositorio = repositorio;
+        _servicio = servicio;
     }
 
     [HttpGet]
+    [ProducesResponseType(typeof(IEnumerable<ProductoResponse>), StatusCodes.Status200OK)]
     public async Task<IActionResult> ObtenerTodos()
     {
-        var productos = await _repositorio.ObtenerTodosAsync();
+        var productos = await _servicio.ObtenerTodosAsync();
         return Ok(productos);
     }
 
     [HttpGet("{id}")]
+    [ProducesResponseType(typeof(ProductoResponse), StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
     public async Task<IActionResult> ObtenerPorId(int id)
     {
-        var producto = await _repositorio.ObtenerPorIdAsync(id);
+        var producto = await _servicio.ObtenerPorIdAsync(id);
+
         if (producto is null)
             return NotFound();
+
         return Ok(producto);
     }
 
     [HttpPost]
-    public async Task<IActionResult> Crear(CrearProductoRequest request)
+    [ProducesResponseType(typeof(ProductoResponse), StatusCodes.Status201Created)]
+    [ProducesResponseType(StatusCodes.Status400BadRequest)]
+    public async Task<IActionResult> Crear(ProductoRequest request)
     {
         try
         {
-            var producto = new Producto(request.Nombre, request.Precio, request.Stock);
-            await _repositorio.AgregarAsync(producto);
-            return CreatedAtAction(nameof(ObtenerPorId), new { id = producto.Id }, producto);
+            var creado = await _servicio.CrearAsync(request);
+            return CreatedAtAction(nameof(ObtenerPorId), new { id = creado.Id }, creado);
         }
         catch (ArgumentException ex)
         {
@@ -47,4 +53,3 @@ public class ProductosController : ControllerBase
     }
 }
 
-public record CrearProductoRequest(string Nombre, decimal Precio, int Stock);
