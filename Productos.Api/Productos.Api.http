@@ -1,0 +1,27 @@
+@baseUrl = http://localhost:5174
+
+### Crear un producto
+POST {{baseUrl}}/api/productos
+Content-Type: application/json
+
+{
+  "nombre": "Teclado",
+  "precio": 15000,
+  "stock": 10
+}
+
+### Listar todos
+GET {{baseUrl}}/api/productos
+
+### Buscar por id
+GET {{baseUrl}}/api/productos/1
+
+### Precio negativo (debe dar 400)
+POST {{baseUrl}}/api/productos
+Content-Type: application/json
+
+{
+  "nombre": "Mouse",
+  "precio": -5,
+  "stock": 3
+}
