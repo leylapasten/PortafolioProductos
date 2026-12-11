@@ -11,7 +11,9 @@ var builder = WebApplication.CreateBuilder(args);
 // Add services to the container.
 //builder.Services.AddSingleton<IProductoRepository, ProductoRepositoryEnMemoria>();
 builder.Services.AddDbContext<AppDbContext>(opciones =>
-    opciones.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
+    opciones.UseSqlServer(
+        builder.Configuration.GetConnectionString("DefaultConnection"),
+        sql => sql.EnableRetryOnFailure()));
 
 builder.Services.AddScoped<IProductoRepository, ProductoRepository>();
 builder.Services.AddScoped<IProductoService, ProductoService>();
